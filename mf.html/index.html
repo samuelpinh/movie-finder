@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Movie <span>Finder</span></h1>
+    <p>Encontre filmes e séries</p>
+</header>
+<main>
+    <div class="busca">
+        <input id="pesquisa" type="text" placeholder="Digite um filme ou série...">
+        <button id="buscar">Buscar</button>
+    </div>
+    <div class="filtros">
+        <button class="filtro ativo" data-tipo="movie">
+            🎬 Filmes
+        </button>
+        <button class="filtro" data-tipo="series">
+            📺 Séries
+        </button>
+        <select id="ano">
+            <option value="">Todos os anos</option>
+            <option>2026</option>
+            <option>2025</option>
+            <option>2024</option>
+            <option>2023</option>
+            <option>2022</option>
+            <option>2021</option>
+            <option>2020</option>
+        </select>
+        <select id="nota">
+            <option value="">Qualquer nota</option>
+            <option value="8">8+</option>
+            <option value="7">7+</option>
+            <option value="6">6+</option>
+        </select>
+        <button class="filtro" data-tipo="favorite">
+            ❤️ Favoritos
+        </button>
+    </div>
+    <p id="mensagem"></p>
+    <section id="inicio">
+        <h2>🎬 Filmes</h2>
+        <div id="filmesInicio" class="grid"></div>
+        <h2>📺 Séries</h2>
+        <div id="seriesInicio" class="grid"></div>
+    </section>
+    <section id="resultados" class="grid"></section>
+</main>
+<!-- MODAL -->
+<div id="modal" class="modal">
+    <div class="modal-conteudo">
+        <button id="fechar">×</button>
+        <div id="detalhes"></div>
+    </div>
+</div>
+<script src="api.js"></script>
+<script src="storage.js"></script>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
